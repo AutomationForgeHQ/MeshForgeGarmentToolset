@@ -31,6 +31,8 @@ enum class EGarmentStudioMode : uint8
 	Sculpt,
 	/** The last wrap, on the body in its reference pose, where the fit leaves it. */
 	Wrap,
+	/** The last wrap in the Test tab: a stage of the fit, or a moment of a motion. Set those with Send Interactive Step Command. */
+	Test,
 };
 
 /** What a stroke does. */
@@ -353,4 +355,15 @@ public:
 	/** Close the studio, saving first or dropping what was not saved. */
 	UFUNCTION(meta = (AICallable), Category = "MeshForge|Garment Studio")
 	static FGarmentStudioState CloseGarmentStudio(const FString& DefinitionPath, int32 StepIndex, bool bSave);
+
+	/**
+	 * Fit a Garment Outfit: every garment, inner to outer, pushed off the body and off those beneath it, with a skeletal
+	 * mesh made for each. Runs in the background. Read the outfit's LastResult, bFitting and FittedLayers with the object
+	 * property tools to see how it went. Layer order, tucks and the margin are set on the outfit the same way.
+	 *
+	 * @param OutfitPath Content path of a Garment Outfit asset.
+	 * @return The outfit's status right after starting.
+	 */
+	UFUNCTION(meta = (AICallable), Category = "MeshForge|Garment Outfit")
+	static FString FitGarmentOutfit(const FString& OutfitPath);
 };

@@ -1,4 +1,5 @@
 #include "MeshForgeGarmentToolset.h"
+#include "GarmentOutfit.h"
 
 #include "GarmentFitPipeline.h"
 #include "GarmentStudio.h"
@@ -125,6 +126,7 @@ namespace MeshForgeGarmentToolsetPrivate
 		{
 		case EGarmentStudioMode::Sculpt: return TEXT("sculpt");
 		case EGarmentStudioMode::Wrap:   return TEXT("wrap");
+		case EGarmentStudioMode::Test:   return TEXT("test");
 		default:                         return TEXT("pose");
 		}
 	}
@@ -225,7 +227,7 @@ FGarmentStudioState UMeshForgeGarmentToolset::SculptGarmentInStudio(const FStrin
 	{
 		return FGarmentStudioState();
 	}
-	if (Mode == EGarmentStudioMode::PoseAndPlace)
+	if (Mode == EGarmentStudioMode::PoseAndPlace || Mode == EGarmentStudioMode::Test)
 	{
 		UKismetSystemLibrary::RaiseScriptError(TEXT("Sculpt in Sculpt mode (before the wrap) or Wrap mode (the wrapped garment), not PoseAndPlace."));
 		return Current(Step);
@@ -397,4 +399,16 @@ FGarmentStudioState UMeshForgeGarmentToolset::CloseGarmentStudio(const FString& 
 		Command(Step, bSave ? TEXT("close save") : TEXT("close discard"));
 	}
 	return Current(Step);
+}
+
+FString UMeshForgeGarmentToolset::FitGarmentOutfit(const FString& OutfitPath)
+{
+	UGarmentOutfit* Outfit = LoadObject<UGarmentOutfit>(nullptr, *OutfitPath);
+	if (Outfit == nullptr)
+	{
+		UKismetSystemLibrary::RaiseScriptError(FString::Printf(TEXT("'%s' is not a Garment Outfit."), *OutfitPath));
+		return FString();
+	}
+	Outfit->FitOutfit();
+	return Outfit->LastResult;
 }

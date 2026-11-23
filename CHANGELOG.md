@@ -8,6 +8,14 @@ not for the commit log.
 Headings are `## <x.y.z> — <date>`. Use `Added` / `Changed` / `Fixed` / `Compatibility` /
 `Known issues`, only the ones that apply.
 
+## 0.2.0 — unreleased
+
+### Added
+- An agent tool to fit a Garment Outfit (FitGarmentOutfit), and access to the Garment Studio's Test tab from the command route.
+
+### Compatibility
+- Needs MeshForgeGarment 0.3.0.
+
 ## 0.1.1 — 2026-10-04
 
 ### Changed

@@ -1,6 +1,13 @@
+<!-- kovati:header -->
+<p align="center"><a href="https://kovati.dev/tools/meshforge/"><img src="https://raw.githubusercontent.com/AutomationForgeHQ/.github/main/profile/assets/garment.jpg" width="100%" alt="MeshForge Garment, part of Kovati" /></a></p>
+
+<p align="center"><b>Agent toolset for MeshForge Garment</b> · Part of <a href="https://kovati.dev"><b>Kovati</b></a>, production tools for Unreal games · <a href="https://kovati.dev/characters/">Characters</a><br />
+<a href="https://kovati.dev/tools/meshforge/">Product page</a> · <a href="https://docs.kovati.dev">Documentation</a> · <a href="https://kovati.dev/download/">Install with the Kovati Hub</a> · <a href="https://kovati.dev/discord">Discord</a></p>
+<!-- /kovati:header -->
+
 # MeshForgeGarmentToolset
 
-<!-- forge:version -->**Version 0.1.1. Experimental.**<!-- /forge:version -->
+<!-- forge:version -->**Version 0.2.0. Experimental.**<!-- /forge:version -->
 
 MeshForge Garment's **Garment Studio** as Model Context Protocol tools, for agents that can see: open it, look
 at the character from named angles, pose the body into the garment, place it, sculpt, wrap, judge the wrap from
