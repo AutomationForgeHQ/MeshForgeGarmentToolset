@@ -8,7 +8,7 @@ not for the commit log.
 Headings are `## <x.y.z> — <date>`. Use `Added` / `Changed` / `Fixed` / `Compatibility` /
 `Known issues`, only the ones that apply.
 
-## 0.2.0 — unreleased
+## 0.2.0 — 2026-12-01
 
 ### Added
 - An agent tool to fit a Garment Outfit (FitGarmentOutfit), and access to the Garment Studio's Test tab from the command route.
